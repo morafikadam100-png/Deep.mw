@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CINEMA SYSTEM BOOT</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:monospace;
+}
+
+/* BACKGROUND */
+img{
+position:fixed;
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(0.35) contrast(1.8) grayscale(0.5);
+animation:zoom 12s infinite;
+}
+
+@keyframes zoom{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* FLASH */
+.flash{
+position:fixed;
+width:100%;
+height:100%;
+background:white;
+opacity:0;
+animation:flash 0.07s infinite;
+mix-blend-mode:overlay;
+}
+
+@keyframes flash{
+0%{opacity:0;}
+50%{opacity:0.35;}
+100%{opacity:0;}
+}
+
+/* SCANLINES */
+.scanlines{
+position:fixed;
+width:100%;
+height:100%;
+background:repeating-linear-gradient(
+0deg,
+rgba(0,0,0,0.25),
+rgba(0,0,0,0.25) 2px,
+transparent 2px,
+transparent 5px
+);
+pointer-events:none;
+}
+
+/* CENTER UI */
+.center{
+position:absolute;
+top:25%;
+width:100%;
+text-align:center;
+color:red;
+z-index:2;
+}
+
+h1{
+font-size:24px;
+animation:glitch 0.15s infinite;
+text-shadow:0 0 10px black;
+}
+
+@keyframes glitch{
+0%{transform:translate(2px,0);}
+25%{transform:translate(-2px,2px);}
+50%{transform:translate(2px,-2px);}
+75%{transform:translate(-2px,0);}
+100%{transform:translate(2px,2px);}
+}
+
+#sub{
+color:#00ff00;
+font-size:14px;
+margin-top:10px;
+}
+
+#timer{
+color:white;
+font-size:30px;
+margin-top:10px;
+}
+
+button{
+margin-top:10px;
+padding:12px 18px;
+background:black;
+border:2px solid red;
+color:red;
+font-size:16px;
+cursor:pointer;
+}
+
+/* LOGS */
+#log{
+margin-top:15px;
+height:140px;
+overflow:hidden;
+color:#00ff00;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<img src="image.jpg">
+<div class="flash"></div>
+<div class="scanlines"></div>
+
+<div class="center">
+
+  <h1>⚠ SYSTEM BOOT SEQUENCE INITIATED ⚠</h1>
+
+  <div id="sub">cinema simulation mode active</div>
+
+  <h2 style="color:#00ff00;animation:glitch 0.2s infinite;">
+    hacked by smoker420
+  </h2>
+
+  <div id="timer">30</div>
+  <button onclick="start()">START SEQUENCE</button>
+
+  <div id="log"></div>
+
+</div>
+
+<audio id="s1" src="s1.mp3"></audio>
+<audio id="s2" src="s2.mp3"></audio>
+
+<script>
+
+let time = 30;
+let interval;
+
+function log(t){
+  let d = document.createElement("div");
+  d.innerHTML = "> " + t;
+  document.getElementById("log").appendChild(d);
+}
+
+function start(){
+
+  // full screen request (cinematic feel)
+  if(document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen();
+  }
+
+  // sound
+  document.getElementById("s1").play();
+  document.getElementById("s2").play();
+
+  // vibration
+  if(navigator.vibrate){
+    setInterval(()=>navigator.vibrate(150), 400);
+  }
+
+  log("Booting system core...");
+  setTimeout(()=>log("Loading encryption modules..."), 800);
+  setTimeout(()=>log("Bypassing security layer..."), 1500);
+  setTimeout(()=>log("Access granted ⚠"), 2500);
+  setTimeout(()=>log("CINEMA MODE ACTIVE"), 3200);
+
+  interval = setInterval(()=>{
+
+    time--;
+    document.getElementById("timer").innerText = time;
+
+    if(time === 20) log("System instability rising...");
+    if(time === 10) log("Critical threshold reached...");
+    if(time === 5) log("Final sequence loading...");
+
+    if(time <= 0){
+      clearInterval(interval);
+
+      document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:black;color:red;flex-direction:column;font-family:monospace;text-align:center;">
+          <h1 style="animation:glitch 0.15s infinite;font-size:32px;">
+            ⚠ SYSTEM SHUTDOWN COMPLETE ⚠
+          </h1>
+          <p style="color:#00ff00;">
+            cinema simulation finished successfully
+          </p>
+        </div>
+      `;
+    }
+
+  },1000);
+}
+
+</script>
+
+</body>
+</html>
